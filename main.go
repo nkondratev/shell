@@ -92,10 +92,6 @@ func readInput() []string {
 
 	command = strings.TrimSpace(command)
 	return strings.Fields(command)
-
-	// command = command[:len(command)-1]
-	// return strings.Split(command, " ")
-
 }
 
 func execEcho(args []string) {
