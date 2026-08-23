@@ -67,6 +67,7 @@ func main() {
 			_, exist := isCommandExist(cmd)
 			if !exist {
 				fmt.Println(cmd + ": command not found")
+				continue
 			}
 
 			runCommand(cmd, input[1:]...)
