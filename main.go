@@ -47,6 +47,10 @@ func main() {
 	for {
 		fmt.Print("$ ")
 		input := readInput()
+		if len(input) == 0 {
+			continue
+		}
+
 		cmd := input[0]
 		switch cmd {
 		case exit.String():
