@@ -29,9 +29,10 @@ func NewShell() *Shell {
 }
 
 func (s *Shell) Run() {
+	var reader = bufio.NewReader(os.Stdin)
 	for {
 		fmt.Print("$ ")
-		input := readInput()
+		input := readInput(reader)
 		if len(input) == 0 {
 			continue
 		}
@@ -63,12 +64,13 @@ func (s *Shell) execPwd(args ...string) {
 	dir, err := os.Getwd()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Error getting current directory:", err)
+		return
 	}
 	fmt.Println(dir)
 }
 
-func readInput() []string {
-	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+func readInput(reader *bufio.Reader) []string {
+	command, err := reader.ReadString('\n')
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Error reading input:", err)
 		os.Exit(1)
@@ -148,9 +150,12 @@ func (s *Shell) execExit(args ...string) {
 	if len(args) == 0 {
 		os.Exit(0)
 	}
+
 	value, err := strconv.Atoi(args[0])
 	if err != nil {
 		fmt.Fprint(os.Stderr, err)
+		return
 	}
+
 	os.Exit(value)
 }
