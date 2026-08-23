@@ -50,7 +50,7 @@ func (s *Shell) Run() {
 		}
 
 		if err := runCommand(cmd, input[1:]...); err != nil {
-			fmt.Fprint(os.Stderr, err)
+			fmt.Fprintln(os.Stderr, err)
 		}
 	}
 }
@@ -153,7 +153,7 @@ func (s *Shell) execExit(args ...string) {
 
 	value, err := strconv.Atoi(args[0])
 	if err != nil {
-		fmt.Fprint(os.Stderr, err)
+		fmt.Fprintln(os.Stderr, err)
 		return
 	}
 
